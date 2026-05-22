@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeoPram Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --cream: #f9f6f0;
+    --gold: #c9a84c;
+    --gold-light: #e8c96e;
+    --forest: #1a3a2a;
+    --mist: #e8e4dc;
+    --red: #c0392b;
+    --green: #1e7e34;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--forest);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-brand span { color: #fff; }
+
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+
+  .nav-btn {
+    padding: 0.45rem 1.1rem;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; border: none; transition: all 0.2s;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--forest);
+    font-weight: 600;
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--forest) 0%, #2d5a3d 50%, #1a3a2a 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 300; color: #fff;
+    line-height: 1.15;
+    position: relative;
+  }
+
+  .hero h1 em { color: var(--gold); font-style: normal; font-weight: 600; }
+
+  .hero p {
+    margin-top: 1.2rem;
+    font-size: 1.05rem; color: rgba(255,255,255,0.7);
+    max-width: 520px; margin-left: auto; margin-right: auto;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  /* SECTIONS */
+  .section { padding: 3.5rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 0.4rem;
+  }
+
+  .section-sub { color: #666; font-size: 0.95rem; margin-bottom: 2rem; }
+
+  /* SERVICES GRID */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+    border: 1px solid var(--border);
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.13);
+  }
+
+  .card-image {
+    width: 100%; height: 180px;
+    object-fit: cover;
+    background: linear-gradient(135deg, var(--forest), #2d5a3d);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.3);
+    font-size: 3rem;
+  }
+
+  .card-image img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+
+  .card-body { padding: 1.3rem; }
+
+  .card-category {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    color: #8a6a1a;
+    font-size: 0.72rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 0.25rem 0.65rem; border-radius: 20px;
+    margin-bottom: 0.6rem;
+  }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-weight: 600;
+    color: var(--forest); margin-bottom: 0.5rem;
+  }
+
+  .card-desc {
+    font-size: 0.88rem; color: #666;
+    line-height: 1.6; margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-features {
+    list-style: none;
+    margin-bottom: 1rem;
+  }
+
+  .card-features li {
+    font-size: 0.82rem; color: #555;
+    padding: 0.2rem 0;
+    padding-left: 1.1rem;
+    position: relative;
+  }
+
+  .card-features li::before {
+    content: '✓';
+    position: absolute; left: 0;
+    color: var(--gold); font-weight: 700;
+  }
+
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--forest);
+  }
+
+  .price span { font-size: 0.9rem; color: #888; font-family: 'DM Sans'; font-weight: 400; }
+
+  .order-btn {
+    background: var(--forest);
+    color: #fff;
+    border: none; border-radius: 8px;
+    padding: 0.55rem 1.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+
+  .order-btn:hover { background: var(--gold); color: var(--forest); }
+
+  /* MODALS */
+  .overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+
+  .overlay.active { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 16px;
+    width: 100%; max-width: 440px;
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: modalIn 0.3s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .modal-header {
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; justify-content: space-between;
+  }
+
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600;
+    color: var(--forest);
+  }
+
+  .modal-close {
+    background: none; border: none; cursor: pointer;
+    font-size: 1.4rem; color: #999; line-height: 1;
+    padding: 0.2rem; transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--ink); }
+
+  .modal-body { padding: 1.5rem; }
+
+  /* FORMS */
+  .form-group { margin-bottom: 1.2rem; }
+
+  .form-label {
+    display: block;
+    font-size: 0.82rem; font-weight: 600;
+    color: #444; margin-bottom: 0.4rem;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.93rem;
+    color: var(--ink);
+    background: #fafafa;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+
+  .form-input:focus {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(26,58,42,0.08);
+    background: #fff;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 0.85rem;
+    background: var(--forest);
+    color: #fff; border: none; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .submit-btn:hover { background: #234d32; }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .form-link {
+    text-align: center; margin-top: 1rem;
+    font-size: 0.88rem; color: #666;
+  }
+
+  .form-link a { color: var(--forest); font-weight: 600; cursor: pointer; text-decoration: none; }
+
+  /* TOAST NOTIFICATIONS */
+  #toast-container {
+    position: fixed; top: 1.5rem; right: 1.5rem; z-index: 9999;
+    display: flex; flex-direction: column; gap: 0.7rem;
+    pointer-events: none;
+  }
+
+  .toast {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    min-width: 300px; max-width: 360px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    border-left: 4px solid #ccc;
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    animation: toastIn 0.35s ease;
+    pointer-events: all;
+  }
+
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .toast.success { border-left-color: var(--green); }
+  .toast.error   { border-left-color: var(--red); }
+  .toast.info    { border-left-color: var(--forest); }
+  .toast.warning { border-left-color: var(--gold); }
+
+  .toast-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.05rem; }
+  .toast-content { flex: 1; }
+  .toast-title { font-weight: 600; font-size: 0.9rem; color: var(--ink); }
+  .toast-msg { font-size: 0.82rem; color: #666; margin-top: 0.2rem; line-height: 1.4; }
+
+  /* ORDER MODAL DETAILS */
+  .order-service-preview {
+    background: linear-gradient(135deg, var(--forest), #2d5a3d);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    color: #fff;
+  }
+
+  .order-service-preview h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; margin-bottom: 0.3rem;
+  }
+
+  .order-service-preview .price-tag {
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* PAYMENT STATUS */
+  .payment-status {
+    text-align: center; padding: 2rem 1rem;
+  }
+
+  .status-spinner {
+    width: 48px; height: 48px;
+    border: 4px solid #eee;
+    border-top-color: var(--forest);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    margin: 0 auto 1rem;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .status-icon { font-size: 3rem; margin-bottom: 0.8rem; }
+
+  .status-msg {
+    font-size: 0.95rem; color: #555;
+    line-height: 1.6;
+  }
+
+  /* MY ORDERS */
+  .orders-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .order-item {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  .order-item-info { flex: 1; min-width: 180px; }
+
+  .order-item-title {
+    font-weight: 600; font-size: 0.95rem; color: var(--forest);
+  }
+
+  .order-item-meta {
+    font-size: 0.8rem; color: #888; margin-top: 0.2rem;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 0.28rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+
+  .status-pending    { background: #fff3cd; color: #856404; }
+  .status-processing { background: #cff4fc; color: #055160; }
+  .status-completed  { background: #d1e7dd; color: #0a3622; }
+  .status-failed     { background: #f8d7da; color: #58151c; }
+  .status-cancelled  { background: #e2e3e5; color: #41464b; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 0; margin-bottom: 2rem; border-bottom: 2px solid #e0ddd6; }
+
+  .tab-btn {
+    padding: 0.7rem 1.4rem;
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    color: #888; border-bottom: 2px solid transparent;
+    margin-bottom: -2px; transition: all 0.2s;
+  }
+
+  .tab-btn.active { color: var(--forest); border-bottom-color: var(--forest); font-weight: 600; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* EMPTY STATE */
+  .empty { text-align: center; padding: 3rem; color: #aaa; }
+  .empty-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+  .empty p { font-size: 0.9rem; }
+
+  /* LOADING */
+  .loading { text-align: center; padding: 3rem; color: #aaa; }
+  .loading::after { content: ''; display: inline-block; width: 28px; height: 28px; border: 3px solid #eee; border-top-color: var(--forest); border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; margin-left: 0.5rem; }
+
+  /* AUTH TABS */
+  .auth-tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+  .auth-tab {
+    flex: 1; padding: 0.7rem;
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+    color: #888; border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: all 0.2s;
+  }
+  .auth-tab.active { color: var(--forest); border-bottom-color: var(--forest); font-weight: 700; }
+
+  /* USER DROPDOWN */
+  .user-menu { position: relative; }
+  .user-trigger {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; border-radius: 8px;
+    padding: 0.45rem 1rem;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .user-dropdown {
+    display: none;
+    position: absolute; right: 0; top: calc(100% + 8px);
+    background: #fff; border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    min-width: 180px; padding: 0.5rem;
+    border: 1px solid var(--border);
+  }
+  .user-menu:hover .user-dropdown { display: block; }
+  .dropdown-item {
+    display: block; padding: 0.6rem 0.8rem;
+    font-size: 0.88rem; color: var(--ink);
+    cursor: pointer; border-radius: 6px;
+    transition: background 0.15s;
+  }
+  .dropdown-item:hover { background: var(--cream); }
+
+  /* FOOTER */
+  footer {
+    background: var(--forest); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 1.5rem;
+    font-size: 0.82rem; margin-top: 4rem;
+  }
+
+  footer strong { color: var(--gold); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 3rem 1rem 2.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Geo<span>Pram</span></div>
+  <div class="nav-right" id="navRight">
+    <button class="nav-btn btn-ghost" onclick="openAuth('login')">Sign In</button>
+    <button class="nav-btn btn-gold" onclick="openAuth('register')">Get Started</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Professional Services<br>You Can <em>Trust</em></h1>
+  <p>Browse our curated range of expert services. Seamless ordering, instant M-Pesa payments.</p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="section">
+  <div class="tabs" id="mainTabs" style="display:none">
+    <button class="tab-btn active" onclick="switchTab('services')">Services</button>
+    <button class="tab-btn" onclick="switchTab('orders')">My Orders</button>
+  </div>
+
+  <!-- SERVICES TAB -->
+  <div id="tab-services" class="tab-content active">
+    <h2 class="section-title">Available Services</h2>
+    <p class="section-sub">Select a service to get started</p>
+    <div class="services-grid" id="servicesGrid">
+      <div class="loading">Loading services</div>
+    </div>
+  </div>
+
+  <!-- MY ORDERS TAB -->
+  <div id="tab-orders" class="tab-content">
+    <h2 class="section-title">My Orders</h2>
+    <p class="section-sub">Track all your service requests</p>
+    <div class="orders-list" id="ordersList"></div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Welcome to GeoPram</div>
+      <button class="modal-close" onclick="closeModal('authOverlay')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab" id="registerTab" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="loginEmail" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="loginPassword" placeholder="••••••••">
+        </div>
+        <button class="submit-btn" onclick="doLogin()">Sign In</button>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="registerForm" style="display:none">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" id="regName" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="regEmail" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" id="regPhone" placeholder="0712345678">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="regPassword" placeholder="Min. 6 characters">
+        </div>
+        <button class="submit-btn" onclick="doRegister()">Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="overlay" id="orderOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Order Service</div>
+      <button class="modal-close" onclick="closeModal('orderOverlay')">✕</button>
+    </div>
+    <div class="modal-body" id="orderModalBody"></div>
+  </div>
+</div>
+
+<!-- PAYMENT STATUS MODAL -->
+<div class="overlay" id="paymentOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Payment Status</div>
+      <button class="modal-close" onclick="closeModal('paymentOverlay')">✕</button>
+    </div>
+    <div class="modal-body" id="paymentStatusBody"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2024 <strong>GeoPram Technologies</strong> &mdash; All rights reserved
+</footer>
+
+<script>
+const API = '/api';
+let token = localStorage.getItem('token');
+let currentUser = JSON.parse(localStorage.getItem('user') || 'null');
+let currentService = null;
+let currentOrderId = null;
+let paymentPollInterval = null;
+
+// INIT
+document.addEventListener('DOMContentLoaded', () => {
+  renderNav();
+  loadServices();
+});
+
+function renderNav() {
+  const navRight = document.getElementById('navRight');
+  const tabs = document.getElementById('mainTabs');
+  if (currentUser) {
+    navRight.innerHTML = `
+      <div class="user-menu">
+        <button class="user-trigger">👤 ${currentUser.name} ▾</button>
+        <div class="user-dropdown">
+          <div class="dropdown-item" onclick="switchTab('orders'); loadMyOrders()">My Orders</div>
+          <div class="dropdown-item" onclick="doLogout()">Sign Out</div>
+        </div>
+      </div>`;
+    tabs.style.display = 'flex';
+  } else {
+    navRight.innerHTML = `
+      <button class="nav-btn btn-ghost" onclick="openAuth('login')">Sign In</button>
+      <button class="nav-btn btn-gold" onclick="openAuth('register')">Get Started</button>`;
+    tabs.style.display = 'none';
+  }
+}
+
+// TABS
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', ['services','orders'][i] === name);
+  });
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if (name === 'orders') loadMyOrders();
+}
+
+// LOAD SERVICES
+async function loadServices() {
+  const grid = document.getElementById('servicesGrid');
+  try {
+    const res = await fetch(`${API}/services`);
+    const services = await res.json();
+    if (!services.length) {
+      grid.innerHTML = `<div class="empty"><div class="empty-icon">📋</div><p>No services available yet. Check back soon!</p></div>`;
+      return;
+    }
+    grid.innerHTML = services.map(s => serviceCard(s)).join('');
+  } catch (e) {
+    grid.innerHTML = `<div class="empty"><div class="empty-icon">⚠️</div><p>Failed to load services</p></div>`;
+  }
+}
+
+function serviceCard(s) {
+  const imgContent = s.imageUrl
+    ? `<img src="${s.imageUrl}" alt="${s.title}" onerror="this.parentElement.innerHTML='🛠️'">`
+    : '🛠️';
+  const feats = s.features?.slice(0,3).map(f => `<li>${f}</li>`).join('') || '';
+  return `
+  <div class="service-card" onclick="openOrder('${s._id}')">
+    <div class="card-image">${imgContent}</div>
+    <div class="card-body">
+      <span class="card-category">${s.category}</span>
+      <div class="card-title">${s.title}</div>
+      <div class="card-desc">${s.description}</div>
+      ${feats ? `<ul class="card-features">${feats}</ul>` : ''}
+      <div class="card-footer">
+        <div class="price">KES ${s.price.toLocaleString()}<span>${s.duration ? ' / '+s.duration : ''}</span></div>
+        <button class="order-btn" onclick="event.stopPropagation();openOrder('${s._id}')">Order Now</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// OPEN ORDER
+async function openOrder(serviceId) {
+  if (!currentUser) { openAuth('login'); return; }
+  try {
+    const res = await fetch(`${API}/services`);
+    const services = await res.json();
+    currentService = services.find(s => s._id === serviceId);
+    if (!currentService) return;
+    renderOrderModal();
+    openModal('orderOverlay');
+  } catch(e) { toast('error', 'Error', 'Could not load service details'); }
+}
+
+function renderOrderModal() {
+  const s = currentService;
+  document.getElementById('orderModalBody').innerHTML = `
+    <div class="order-service-preview">
+      <h3>${s.title}</h3>
+      <div class="price-tag">KES ${s.price.toLocaleString()}</div>
+      <div style="font-size:0.8rem;margin-top:0.4rem;opacity:0.7">${s.category} · ${s.description.slice(0,80)}...</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Your Name</label>
+      <input type="text" class="form-input" id="orderName" value="${currentUser.name}" readonly>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" class="form-input" id="orderEmail" value="${currentUser.email}" readonly>
+    </div>
+    <div class="form-group">
+      <label class="form-label">M-Pesa Phone Number</label>
+      <input type="tel" class="form-input" id="orderPhone" value="${currentUser.phone || ''}" placeholder="0712345678">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Additional Notes (optional)</label>
+      <textarea class="form-input" id="orderNotes" rows="2" placeholder="Any special requirements..."></textarea>
+    </div>
+    <div style="background:#f0f9f0;border:1px solid #c3e6cb;border-radius:8px;padding:0.8rem 1rem;margin-bottom:1rem;font-size:0.82rem;color:#1e7e34">
+      📱 You'll receive an M-Pesa STK push on your phone to complete payment of <strong>KES ${s.price.toLocaleString()}</strong>
+    </div>
+    <button class="submit-btn" id="payBtn" onclick="initiatePayment()">Pay KES ${s.price.toLocaleString()} via M-Pesa</button>
+  `;
+}
+
+async function initiatePayment() {
+  const phone = document.getElementById('orderPhone').value.trim();
+  const notes = document.getElementById('orderNotes').value.trim();
+  if (!phone) { toast('warning', 'Required', 'Please enter your M-Pesa phone number'); return; }
+
+  const btn = document.getElementById('payBtn');
+  btn.disabled = true;
+  btn.textContent = 'Processing...';
+
+  try {
+    // Create order
+    const orderRes = await authFetch(`${API}/orders`, {
+      method: 'POST',
+      body: JSON.stringify({
+        service: currentService._id,
+        serviceTitle: currentService.title,
+        amount: currentService.price,
+        userPhone: phone,
+        notes
+      })
+    });
+    const order = await orderRes.json();
+    currentOrderId = order._id;
+
+    // STK Push
+    const payRes = await authFetch(`${API}/payments/stk-push`, {
+      method: 'POST',
+      body: JSON.stringify({ phone, amount: currentService.price, orderId: order._id })
+    });
+    const payData = await payRes.json();
+
+    if (payData.success) {
+      closeModal('orderOverlay');
+      showPaymentStatus('waiting');
+      startPolling();
+    } else {
+      toast('error', 'Payment Failed', payData.message);
+      btn.disabled = false;
+      btn.textContent = `Pay KES ${currentService.price.toLocaleString()} via M-Pesa`;
+    }
+  } catch(e) {
+    toast('error', 'Error', 'Something went wrong. Try again.');
+    btn.disabled = false;
+    btn.textContent = `Pay KES ${currentService.price.toLocaleString()} via M-Pesa`;
+  }
+}
+
+function showPaymentStatus(state, receipt) {
+  openModal('paymentOverlay');
+  const body = document.getElementById('paymentStatusBody');
+
+  if (state === 'waiting') {
+    body.innerHTML = `
+      <div class="payment-status">
+        <div class="status-spinner"></div>
+        <div style="font-weight:700;font-size:1.1rem;margin-bottom:0.5rem;color:var(--forest)">Awaiting Payment</div>
+        <div class="status-msg">Check your phone and enter your M-Pesa PIN to complete the payment.<br><br>This window will update automatically.</div>
+      </div>`;
+  } else if (state === 'success') {
+    body.innerHTML = `
+      <div class="payment-status">
+        <div class="status-icon">✅</div>
+        <div style="font-weight:700;font-size:1.2rem;margin-bottom:0.5rem;color:var(--green)">Payment Successful!</div>
+        <div class="status-msg">Your order has been confirmed.<br>${receipt ? `<strong>M-Pesa Receipt: ${receipt}</strong>` : ''}</div>
+        <button class="submit-btn" style="margin-top:1.5rem;max-width:200px;margin-left:auto;margin-right:auto;display:block" onclick="closeModal('paymentOverlay');switchTab('orders')">View My Orders</button>
+      </div>`;
+    toast('success', '🎉 Payment Successful!', `Order confirmed. Receipt: ${receipt || 'N/A'}`);
+  } else if (state === 'failed') {
+    body.innerHTML = `
+      <div class="payment-status">
+        <div class="status-icon">❌</div>
+        <div style="font-weight:700;font-size:1.2rem;margin-bottom:0.5rem;color:var(--red)">Payment Failed</div>
+        <div class="status-msg">The payment was not completed. Please try again.</div>
+        <button class="submit-btn" style="margin-top:1.5rem;max-width:200px;margin-left:auto;margin-right:auto;display:block" onclick="closeModal('paymentOverlay')">Try Again</button>
+      </div>`;
+    toast('error', 'Payment Failed', 'Please try again or use a different method.');
+  }
+}
+
+function startPolling() {
+  let attempts = 0;
+  paymentPollInterval = setInterval(async () => {
+    attempts++;
+    if (attempts > 20) {
+      clearInterval(paymentPollInterval);
+      showPaymentStatus('failed');
+      return;
+    }
+    try {
+      const res = await authFetch(`${API}/payments/status/${currentOrderId}`);
+      const data = await res.json();
+      if (data.status === 'completed') {
+        clearInterval(paymentPollInterval);
+        showPaymentStatus('success', data.receiptNumber);
+      } else if (data.status === 'failed') {
+        clearInterval(paymentPollInterval);
+        showPaymentStatus('failed');
+      }
+    } catch(e) {}
+  }, 3000);
+}
+
+// MY ORDERS
+async function loadMyOrders() {
+  const list = document.getElementById('ordersList');
+  list.innerHTML = '<div class="loading">Loading orders</div>';
+  try {
+    const res = await authFetch(`${API}/orders/my`);
+    const orders = await res.json();
+    if (!orders.length) {
+      list.innerHTML = `<div class="empty"><div class="empty-icon">📦</div><p>You haven't placed any orders yet</p></div>`;
+      return;
+    }
+    list.innerHTML = orders.map(o => `
+      <div class="order-item">
+        <div class="order-item-info">
+          <div class="order-item-title">${o.serviceTitle}</div>
+          <div class="order-item-meta">KES ${o.amount.toLocaleString()} · ${new Date(o.createdAt).toLocaleDateString('en-KE', {day:'numeric',month:'short',year:'numeric'})} ${new Date(o.createdAt).toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit'})}</div>
+          ${o.mpesaReceiptNumber ? `<div class="order-item-meta" style="color:var(--green)">Receipt: ${o.mpesaReceiptNumber}</div>` : ''}
+        </div>
+        <span class="status-badge status-${o.status}">${o.status}</span>
+      </div>`).join('');
+  } catch(e) {
+    list.innerHTML = '<div class="empty">Failed to load orders</div>';
+  }
+}
+
+// AUTH
+function openAuth(tab) {
+  openModal('authOverlay');
+  switchAuthTab(tab);
+}
+
+function switchAuthTab(tab) {
+  document.getElementById('loginTab').classList.toggle('active', tab==='login');
+  document.getElementById('registerTab').classList.toggle('active', tab==='register');
+  document.getElementById('loginForm').style.display = tab==='login' ? 'block' : 'none';
+  document.getElementById('registerForm').style.display = tab==='register' ? 'block' : 'none';
+}
+
+async function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  if (!email || !password) { toast('warning', 'Required', 'Please fill in all fields'); return; }
+  try {
+    const res = await fetch(`${API}/auth/login`, {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({email, password})
+    });
+    const data = await res.json();
+    if (!res.ok) { toast('error', 'Login Failed', data.message); return; }
+    setAuth(data.token, data.user);
+    closeModal('authOverlay');
+    toast('success', 'Welcome back!', `Hello, ${data.user.name}`);
+    if (data.user.role === 'admin') {
+      window.location.href = '/admin';
+    }
+  } catch(e) { toast('error', 'Error', 'Login failed'); }
+}
+
+async function doRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const password = document.getElementById('regPassword').value;
+  if (!name||!email||!phone||!password) { toast('warning','Required','Please fill all fields'); return; }
+  if (password.length < 6) { toast('warning','Too Short','Password must be at least 6 characters'); return; }
+  try {
+    const res = await fetch(`${API}/auth/register`, {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({name,email,phone,password})
+    });
+    const data = await res.json();
+    if (!res.ok) { toast('error','Registration Failed',data.message); return; }
+    setAuth(data.token, data.user);
+    closeModal('authOverlay');
+    toast('success','Account Created!',`Welcome, ${data.user.name}!`);
+  } catch(e) { toast('error','Error','Registration failed'); }
+}
+
+function setAuth(t, u) {
+  token = t; currentUser = u;
+  localStorage.setItem('token', t);
+  localStorage.setItem('user', JSON.stringify(u));
+  renderNav();
+}
+
+function doLogout() {
+  token = null; currentUser = null;
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  renderNav();
+  switchTab('services');
+  toast('info', 'Signed Out', 'See you next time!');
+}
+
+// HELPERS
+async function authFetch(url, opts={}) {
+  return fetch(url, {
+    ...opts,
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+      ...(opts.headers||{})
+    }
+  });
+}
+
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+  if (id === 'paymentOverlay' && paymentPollInterval) {
+    clearInterval(paymentPollInterval);
+  }
+}
+
+// TOAST
+function toast(type, title, msg, duration=4500) {
+  const icons = { success:'✅', error:'❌', info:'ℹ️', warning:'⚠️' };
+  const container = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `
+    <div class="toast-icon">${icons[type]||'💬'}</div>
+    <div class="toast-content">
+      <div class="toast-title">${title}</div>
+      ${msg ? `<div class="toast-msg">${msg}</div>` : ''}
+    </div>`;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.animation = 'toastIn 0.3s ease reverse';
+    setTimeout(() => el.remove(), 280);
+  }, duration);
+}
+
+// Close modals on backdrop click
+document.querySelectorAll('.overlay').forEach(o => {
+  o.addEventListener('click', e => { if(e.target===o) closeModal(o.id); });
+});
+</script>
+</body>
+</html>
